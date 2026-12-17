@@ -1,22 +1,21 @@
 function productExceptSelf(nums) {
-  let result = [];
-
+  const result = [];
   let sum = 1;
   for (let i = 0; i < nums.length; i++) {
-    const element = nums[i];
     result.push(sum);
-    sum *= element;
+    sum *= nums[i];
   }
 
   sum = 1;
   for (let i = nums.length - 1; i >= 0; i--) {
-    const element = nums[i];
-    const val = result[i] * sum === -0 ? 0 : result[i] * sum;
-    result[i] = val;
-    sum *= element;
+    const val = result[i] * sum;
+    result[i] = val === -0 ? 0 : val;
+    sum *= nums[i];
   }
 
   return result;
 }
 
 console.log(productExceptSelf([1, 2, 3, 4]));
+
+// [1, 1, 2, 6]

@@ -8,27 +8,18 @@ class TreeNode:
 class Solution:
     def zigzagLevelOrder(self, root):
         result = []
+        
+        self.dfs(root, result, 0)
+        return result
 
-        if not root:
+    def dfs(self, node, result, level):
+        if not node:
             return result
 
-        queue = [root]
-        cur_direction = "left"
-        while queue:
-            sub_arr = []
-            queue_len = len(queue)
+        if len(result) == level:
+            result.append([])
 
-            while queue_len > 0:
-                node = queue.pop(0)
-                sub_arr.append(node.val)
-                queue_len -= 1
+        result[level].append(node.val)
 
-                if node.left:
-                    queue.append(node.left)
-                if node.right:
-                    queue.append(node.right)
-
-            result.append(sub_arr if cur_direction ==
-                          "left" else reversed(sub_arr))
-            cur_direction = "right" if cur_direction == "left" else "left"
-        return result
+        self.dfs(node.right, result, level + 1)
+        self.dfs(node.left, result, level + 1)

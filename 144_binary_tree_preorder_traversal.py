@@ -4,22 +4,24 @@ class TreeNode:
         self.left = left
         self.right = right
 
-
 class Solution:
     def preorderTraversal(self, root):
-        result = []
+        if not root:
+            return None
 
-        self._preOrder(root, result)
+        result = []
+        self.preorder(root, result)
+
         return result
 
-    def _preOrder(self, root, result):
-        # root, left, right
-        if not root:
-            return root
+    def preorder(self, node, result):
+        if not node:
+            return None
 
-        result.append(root.val)
-        if root.left:
-            self._preOrder(root.left, result)
+        result.append(node.val)
+        self.preorder(node.left, result)
+        self.preorder(node.right, result)
 
-        if root.right:
-            self._preOrder(root.right, result)
+sol = Solution()
+d = sol.preorderTraversal([3,9,20,None,None,15,7])
+print(d)

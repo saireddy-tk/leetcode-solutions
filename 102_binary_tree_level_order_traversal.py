@@ -9,21 +9,18 @@ class Solution:
     def levelOrder(self, root):
         result = []
 
-        if not root:
+        self.dfs(root, result, 0)
+        return result
+
+    def dfs(self, node, result, level):
+        if not node:
             return result
 
-        queue = [root]
-        while queue:
-            sub_arr = []
-            queue_len = len(queue)
+        if len(result) == level:
+            result.append([])
 
-            while queue_len > 0:
-                node = queue.pop(0)
-                sub_arr.append(node.val)
-                queue_len -= 1
-                if node.left:
-                    queue.append(node.left)
-                if node.right:
-                    queue.append(node.right)
-            result.append(sub_arr)
-        return result
+        result[level].append(node.val)
+
+        self.dfs(node.left, result, level + 1)
+        self.dfs(node.right, result, level + 1)
+
